@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Turunan dalam Kehidupan Sehari-hari</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--cyan:#06b6d4;--bg:#f3f7fc;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#14213d,#2563eb);color:white;padding:34px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}header p{margin:0;color:#e5edff}
+main{max-width:980px;margin:24px auto;padding:0 15px}.card{background:white;border-radius:17px;padding:22px;margin:17px 0;box-shadow:0 6px 22px #14213d12}
+h2{color:#17366e;margin-top:0}.formula{background:#edf4ff;border-left:5px solid var(--blue);padding:13px 16px;border-radius:9px;font-size:19px;font-weight:bold}
+.controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:15px 0}
+input[type=range]{flex:1;min-width:190px;accent-color:var(--blue)}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font-weight:bold;cursor:pointer}
+button:hover{background:#1748b5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:15px}
+.stat{background:#f1f6ff;border-radius:12px;padding:13px}.stat span{display:block;color:#52627b;font-size:13px}.stat strong{font-size:22px;color:#17366e}
+canvas{width:100%;height:330px;display:block;border:1px solid #dbe5f2;border-radius:12px;background:#fff}
+.small{font-size:14px;color:#53627a}.answer{background:#effaf5;border-left:5px solid #16a36a;padding:14px;border-radius:9px}
+footer{text-align:center;color:#6b7280;padding:25px;font-size:13px}
+@media(max-width:600px){.card{padding:16px}canvas{height:260px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Turunan dalam Kehidupan Sehari-hari</h1>
+  <p>Simulasi kecepatan sesaat sebuah kendaraan</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Penerapan konsep</h2>
+    <p>Turunan dapat digunakan untuk mengetahui <b>kecepatan sesaat</b> suatu kendaraan dari perubahan posisi terhadap waktu. Ketika posisi kendaraan berubah, turunan fungsi posisi menunjukkan seberapa cepat kendaraan bergerak pada waktu tertentu.</p>
+    <div class="formula">Posisi: s(t) = t² + 2t &nbsp; | &nbsp; Kecepatan: v(t) = s′(t) = 2t + 2</div>
+    <p class="small">Keterangan: s dalam meter, t dalam sekon, dan v dalam meter per sekon. Fungsi ini merupakan model gerak sederhana dengan percepatan tetap.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Animasi interaktif</h2>
+    <p>Geser tombol waktu. Titik pada grafik akan berpindah dan garis singgung menunjukkan kemiringan grafik posisi pada saat itu. Kemiringan tersebut adalah kecepatan sesaat.</p>
+    <div class="controls">
+      <label for="time"><b>Waktu:</b> <span id="timeLabel">3.0</span> sekon</label>
+      <input id="time" type="range" min="0" max="10" step="0.1" value="3">
+      <button id="play">▶ Jalankan</button>
+    </div>
+    <canvas id="graph" width="900" height="390" aria-label="Grafik posisi terhadap waktu dengan garis singgung"></canvas>
+    <div class="stats">
+      <div class="stat"><span>Waktu (t)</span><strong id="tVal">3,0 s</strong></div>
+      <div class="stat"><span>Posisi (s)</span><strong id="sVal">15,0 m</strong></div>
+      <div class="stat"><span>Kecepatan sesaat (v)</span><strong id="vVal">8,0 m/s</strong></div>
+    </div>
+    <p class="small">Cara membaca: semakin curam garis singgung, semakin besar kecepatan sesaat kendaraan.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Penjelasan rumus</h2>
+    <p>Fungsi posisi kendaraan adalah <b>s(t) = t² + 2t</b>. Untuk memperoleh kecepatan, fungsi posisi diturunkan terhadap waktu. Turunan dari t² adalah 2t, sedangkan turunan dari 2t adalah 2. Jadi, kecepatan sesaatnya adalah <b>v(t) = 2t + 2</b>.</p>
+    <p>Slider mengubah nilai waktu. Sistem kemudian menghitung posisi dengan fungsi s(t), menghitung kecepatan dengan fungsi turunannya, lalu menggambar garis singgung pada titik tersebut.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Contoh soal dan penyelesaian</h2>
+    <p><b>Soal:</b> Posisi sebuah kendaraan dinyatakan dengan s(t) = t² + 2t. Berapakah kecepatan sesaat kendaraan pada detik ke-3?</p>
+    <p><b>Penyelesaian:</b></p>
+    <p>1. Diketahui s(t) = t² + 2t.</p>
+    <p>2. Turunkan fungsi posisi: s′(t) = 2t + 2.</p>
+    <p>3. Masukkan t = 3: v(3) = 2(3) + 2 = 8.</p>
+    <div class="answer"><b>Jadi, kecepatan sesaat kendaraan pada detik ke-3 adalah 8 m/s.</b> Coba atur slider ke 3 sekon untuk melihat hasilnya pada simulasi.</div>
+  </section>
+</main>
+<footer>Proyek remedial Matematika Tingkat Lanjut • Materi Turunan</footer>
+<script>
+const canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');
+const slider=document.getElementById('time'),label=document.getElementById('timeLabel');
+const tVal=document.getElementById('tVal'),sVal=document.getElementById('sVal'),vVal=document.getElementById('vVal');
+const play=document.getElementById('play');
+let timer=null;
+const X0=70,Y0=330,W=770,H=275;
+function X(t){return X0+t/10*W}
+function Y(s){return Y0-s/120*H}
+function draw(){
+ const t=Number(slider.value),s=t*t+2*t,v=2*t+2;
+ label.textContent=t.toFixed(1);tVal.textContent=t.toFixed(1)+' s';
+ sVal.textContent=s.toFixed(1)+' m';vVal.textContent=v.toFixed(1)+' m/s';
+ ctx.clearRect(0,0,900,390);
+ ctx.strokeStyle='#e6edf6';ctx.lineWidth=1;
+ for(let i=0;i<=10;i++){let x=X(i);ctx.beginPath();ctx.moveTo(x,35);ctx.lineTo(x,Y0);ctx.stroke();
+   ctx.fillStyle='#53627a';ctx.font='12px Arial';ctx.fillText(i,x-4,350);}
+ for(let j=0;j<=120;j+=20){let y=Y(j);ctx.beginPath();ctx.moveTo(X0,y);ctx.lineTo(850,y);ctx.stroke();ctx.fillStyle='#53627a';ctx.fillText(j,35,y+4);}
+ ctx.strokeStyle='#34445e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X0,35);ctx.lineTo(X0,Y0);ctx.lineTo(855,Y0);ctx.stroke();
+ ctx.fillStyle='#34445e';ctx.font='14px Arial';ctx.fillText('Waktu (sekon)',740,378);ctx.save();ctx.translate(17,170);ctx.rotate(-Math.PI/2);ctx.fillText('Posisi (meter)',0,0);ctx.restore();
+ // kurva posisi
+ ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();
+ for(let i=0;i<=300;i++){let q=i/30,px=X(q),py=Y(q*q+2*q);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();
+ // garis singgung, s = v(t)(x-t)+s(t)
+ ctx.strokeStyle='#06b6d4';ctx.lineWidth=2.5;ctx.setLineDash([8,5]);ctx.beginPath();
+ for(let q=0;q<=10;q+=.1){let tangent=s+v*(q-t);let px=X(q),py=Y(tangent);if(q===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.stroke();ctx.setLineDash([]);
+ // titik kendaraan pada grafik
+ ctx.fillStyle='#e45b35';ctx.beginPath();ctx.arc(X(t),Y(s),7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#17366e';ctx.font='bold 13px Arial';ctx.fillText('Titik saat ini',Math.min(X(t)+12,760),Math.max(Y(s)-13,48));
+ // legenda
+ ctx.fillStyle='#2563eb';ctx.fillRect(590,18,18,4);ctx.fillStyle='#34445e';ctx.font='12px Arial';ctx.fillText('Grafik posisi',614,23);
+ ctx.fillStyle='#06b6d4';ctx.fillRect(710,18,18,4);ctx.fillStyle='#34445e';ctx.fillText('Garis singgung',734,23);
+}
+slider.addEventListener('input',draw);
+play.addEventListener('click',()=>{
+ if(timer){clearInterval(timer);timer=null;play.textContent='▶ Jalankan';return}
+ if(Number(slider.value)>=10)slider.value=0;
+ play.textContent='Ⅱ Jeda';
+ timer=setInterval(()=>{let n=Number(slider.value)+.1;if(n>10){n=10;clearInterval(timer);timer=null;play.textContent='▶ Jalankan'}slider.value=n.toFixed(1);draw()},80);
+});
+draw();
+</script>
+</body>
+</html>
